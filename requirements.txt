@@ -1,0 +1,39 @@
+# AI Receptionist Dependencies
+# Install with: pip install -r requirements.txt
+
+# Web Framework
+fastapi==0.109.0
+uvicorn[standard]==0.27.0
+
+# WebSocket handling
+websockets==12.0
+
+# HTTP requests
+requests==2.31.0
+httpx==0.26.0
+
+# Environment variables
+python-dotenv==1.0.0
+
+# Configuration
+pyyaml==6.0.1
+
+# Google Calendar
+google-auth==2.27.0
+google-api-python-client==2.116.0
+
+# Deepgram STT
+deepgram-sdk==3.1.0
+
+# Groq LLM
+groq==0.4.2
+
+# Cartesia TTS
+cartesia==1.0.0
+
+# Async utilities
+asyncio-throttle==1.0.2
+
+# Audio processing (optional, for CLI testing)
+sounddevice==0.4.6
+numpy==1.26.3

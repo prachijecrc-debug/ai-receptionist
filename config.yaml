@@ -1,0 +1,157 @@
+# =============================================================================
+# AI Receptionist Configuration
+# =============================================================================
+# This file defines the agent's personality and behavior.
+# Copy and modify this file for each client.
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# Business Information
+# -----------------------------------------------------------------------------
+business:
+  # Business name (used in greetings and context)
+  name: "Bothell Family Dentistry"
+  
+  # Business type: dental, medical, plumbing, legal, general
+  type: "dental"
+  
+  # Timezone for appointment scheduling (IANA format)
+  timezone: "America/Los_Angeles"
+  
+  # Business hours (24-hour format)
+  hours:
+    monday: "08:00-17:00"
+    tuesday: "08:00-17:00"
+    wednesday: "08:00-17:00"
+    thursday: "08:00-17:00"
+    friday: "08:00-17:00"
+    saturday: "closed"
+    sunday: "closed"
+
+# -----------------------------------------------------------------------------
+# Agent Personality
+# -----------------------------------------------------------------------------
+agent:
+  # Agent's name
+  name: "Sarah"
+  
+  # Personality traits (used in system prompt)
+  personality: "warm, professional, concise, helpful"
+  
+  # Opening greeting when call connects
+  greeting: "Hi, thanks for calling Bothell Family Dentistry! This is Sarah, how can I help you today?"
+  
+  # Response style guidelines
+  style:
+    # Maximum sentences per response (keep short for voice)
+    max_sentences: 2
+    # Tone: professional, casual, friendly
+    tone: "friendly"
+    # Should agent use filler words? (um, let me check, etc.)
+    use_fillers: true
+
+# -----------------------------------------------------------------------------
+# Voice Configuration (Cartesia)
+# -----------------------------------------------------------------------------
+voice:
+  # Voice provider (currently only cartesia supported)
+  provider: "cartesia"
+  
+  # Cartesia voice ID
+  # Browse voices at: https://play.cartesia.ai/
+  voice_id: "79a125e8-cd45-4c13-8a67-188112f4dd22"
+  
+  # Speech speed (0.5 = slow, 1.0 = normal, 1.5 = fast)
+  speed: 1.0
+  
+  # Emotion/style (if supported by voice)
+  emotion: "friendly"
+
+# -----------------------------------------------------------------------------
+# LLM Configuration (Groq)
+# -----------------------------------------------------------------------------
+llm:
+  # Model to use
+  model: "llama3-8b-8192"
+  
+  # Temperature (0.0 = deterministic, 1.0 = creative)
+  temperature: 0.7
+  
+  # Maximum tokens in response
+  max_tokens: 150
+
+# -----------------------------------------------------------------------------
+# Speech-to-Text Configuration (Deepgram)
+# -----------------------------------------------------------------------------
+stt:
+  # Deepgram model
+  model: "nova-2"
+  
+  # Language
+  language: "en-US"
+  
+  # Enable punctuation
+  punctuate: true
+  
+  # Endpointing (ms of silence to detect end of speech)
+  endpointing: 300
+  
+  # Interim results (for faster response)
+  interim_results: true
+
+# -----------------------------------------------------------------------------
+# Tools / Capabilities
+# -----------------------------------------------------------------------------
+tools:
+  # Calendar tool for appointment booking
+  calendar:
+    enabled: true
+    # Appointment slot duration in minutes
+    slot_duration: 30
+    # How far in advance can appointments be booked (days)
+    max_advance_days: 90
+    # Buffer between appointments (minutes)
+    buffer_minutes: 0
+  
+  # FAQ / Knowledge base
+  faq:
+    enabled: true
+    # FAQ entries (agent will use these to answer common questions)
+    entries:
+      - question: "What are your hours?"
+        answer: "We're open Monday through Friday, 8 AM to 5 PM."
+      - question: "Do you accept insurance?"
+        answer: "Yes, we accept most major dental insurance plans."
+      - question: "Where are you located?"
+        answer: "We're located at 123 Main Street in Bothell."
+      - question: "What's your emergency number?"
+        answer: "For dental emergencies, please call 555-0199."
+
+# -----------------------------------------------------------------------------
+# Call Handling
+# -----------------------------------------------------------------------------
+call_handling:
+  # Maximum call duration (seconds, 0 = unlimited)
+  max_duration: 600
+  
+  # Silence timeout - end call after X seconds of silence
+  silence_timeout: 30
+  
+  # Transfer number (if agent can't help)
+  transfer_number: null
+  
+  # Voicemail fallback
+  voicemail_enabled: false
+
+# -----------------------------------------------------------------------------
+# Barge-In (Interruption Handling)
+# -----------------------------------------------------------------------------
+barge_in:
+  # Enable interruption detection
+  enabled: true
+  
+  # Minimum speech duration to trigger barge-in (ms)
+  min_speech_duration: 200
+  
+  # Audio energy threshold
+  energy_threshold: 0.1
